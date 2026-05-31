@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WebCraft - Wang Lin | Jasa Website Apapun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c15;
+            color: #E2E8F0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* ========== BACKGROUND DONGHUA (GUNUNG + AWAN) ========== */
+        .donghua-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(180deg, #0a0c15 0%, #1a1a2e 50%, #16213e 100%);
+            overflow: hidden;
+        }
+
+        /* Gunung siluet */
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%231a1a2e" fill-opacity="0.8" d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,176C672,171,768,181,864,197.3C960,213,1056,235,1152,234.7C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x bottom;
+            background-size: cover;
+            animation: moveMountains 20s linear infinite;
+        }
+
+        @keyframes moveMountains {
+            0% { background-position: 0% bottom; }
+            100% { background-position: 100% bottom; }
+        }
+
+        /* Awan bergerak */
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.08);
+            border-radius: 1000px;
+            filter: blur(20px);
+            animation: floatCloud linear infinite;
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(-20%); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateX(120%); opacity: 0; }
+        }
+
+        /* ========== WANG LIN SILHOUETTE + PEDANG ========== */
+        .wanglin-container {
+            position: fixed;
+            bottom: 5%;
+            right: 3%;
+            width: 180px;
+            height: 250px;
+            z-index: 10;
+            pointer-events: none;
+            animation: floatWanglin 4s ease-in-out infinite;
+        }
+
+        @keyframes floatWanglin {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .wanglin-silhouette {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2d1b4e, #1a0f2e);
+            clip-path: polygon(50% 0%, 35% 20%, 40% 40%, 30% 60%, 35% 80%, 45% 100%, 55% 100%, 65% 80%, 70% 60%, 60% 40%, 65% 20%);
+            opacity: 0.7;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+        }
+
+        /* Pedang terbang */
+        .flying-sword {
+            position: absolute;
+            top: -30px;
+            right: 20px;
+            width: 60px;
+            height: 8px;
+            background: linear-gradient(90deg, #c0c0c0, #ffd700, #c0c0c0);
+            border-radius: 4px;
+            transform: rotate(45deg);
+            animation: swordFly 3s ease-in-out infinite;
+            box-shadow: 0 0 15px gold;
+        }
+
+        .flying-sword::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: -3px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 14px solid #ffd700;
+            transform: rotate(90deg);
+        }
+
+        @keyframes swordFly {
+            0% { transform: rotate(45deg) translate(0, 0); opacity: 1; }
+            50% { transform: rotate(45deg) translate(-30px, -30px); opacity: 0.8; }
+            100% { transform: rotate(45deg) translate(0, 0); opacity: 1; }
+        }
+
+        /* Spiritual energy particles */
+        .spiritual-particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #ffd700, #ff6b6b);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 15;
+            animation: spiritualFloat 4s ease-out forwards;
+        }
+
+        @keyframes spiritualFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Efek Chi / Energy Blast */
+        .energy-blast {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,215,0,0.8), rgba(255,0,0,0));
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 20;
+            animation: blastExpand 0.8s ease-out forwards;
+        }
+
+        @keyframes blastExpand {
+            0% {
+                transform: scale(0);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Navbar + animasi */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: rgba(15, 25, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 0.8rem 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ff6b6b, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: logoShine 3s linear infinite;
+        }
+
+        @keyframes logoShine {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.3); text-shadow: 0 0 10px gold; }
+            100% { filter: brightness(1); }
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 4rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .donghua-text {
+            background: linear-gradient(135deg, #ffd700, #ff6b6b, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 5px rgba(255,215,0,0.5); }
+            50% { text-shadow: 0 0 20px rgba(255,215,0,0.8); }
+        }
+
+        /* Kartu harga dengan border emas */
+        .price-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.4s;
+            animation: cardRise 0.6s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes cardRise {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .price-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .price-card:nth-child(1) { animation-delay: 0.1s; }
+        .price-card:nth-child(2) { animation-delay: 0.3s; }
+        .price-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffd700;
+        }
+
+        /* Tombol gaya kultivasi */
+        .btn-cultivation {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #0a0c15;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            animation: btnPulse 2s infinite;
+        }
+
+        @keyframes btnPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(255,215,0,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,215,0,0); }
+        }
+
+        .btn-cultivation:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .contact-section {
+            background: rgba(11, 17, 32, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            text-align: center;
+            margin: 3rem 0;
+            border: 1px solid #ffd700;
+            animation: borderPulse 3s infinite alternate;
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: #ffd700; box-shadow: 0 0 10px rgba(255,215,0,0.3); }
+            100% { border-color: #ff6b6b; box-shadow: 0 0 25px rgba(255,107,107,0.6); }
+        }
+
+        .contact-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: #111827;
+            display: inline-block;
+            padding: 1rem 2.2rem;
+            border-radius: 4rem;
+            margin: 1.5rem 0;
+            border: 2px solid #ffd700;
+        }
+
+        .contact-number a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,215,0,0.3);
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .contact-number { font-size: 1.3rem; }
+            .wanglin-container { width: 100px; height: 140px; bottom: 2%; right: 2%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Donghua Background -->
+<div class="donghua-bg">
+    <div class="mountains"></div>
+    <!-- Awan bergerak -->
+    <div class="cloud" style="width: 300px; height: 100px; top: 10%; left: -20%; animation-duration: 25s;"></div>
+    <div class="cloud" style="width: 500px; height: 150px; top: 30%; left: -30%; animation-duration: 35s; opacity: 0.4;"></div>
+    <div class="cloud" style="width: 200px; height: 80px; top: 60%; left: -10%; animation-duration: 20s;"></div>
+</div>
+
+<!-- Wang Lin + Pedang -->
+<div class="wanglin-container">
+    <div class="wanglin-silhouette"></div>
+    <div class="flying-sword"></div>
+</div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo">⚔️ Webzliss • Wang Lin and zliss Realm ⚔️</div>
+        <div class="nav-links" style="display: flex; gap: 2rem;">
+            <a href="#layanan" style="color: #ffd700; text-decoration: none;">Layanan</a>
+            <a href="#harga" style="color: #ffd700; text-decoration: none;">Harga</a>
+            <a href="#kontak" style="color: #ffd700; text-decoration: none;">Kontak</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>⚡ <span class="donghua-text">Kultivasi Website</span> ⚡<br>Dari Alam Biasa ke Alam Dewa
+        
+      </h1>
+      
+        <div style="font-size: 1.3rem; color: #ffd700; margin: 1rem 0;">
+            「 Saya bisa bikin website APAPUN — Seperti Wang Lin menguasai 100.000 teknik 」
+        </div>
+        <div style="margin-top: 2rem;">
+            <a href="#kontak" class="btn-cultivation">🔮 Konsultasi Gratis 🔮</a>
+        </div>
+    </div>
+
+    <!-- Layanan & Harga -->
+    <div id="layanan" style="font-size: 2rem; text-align: center; margin: 3rem 0 1rem;">🚀 3 Jurus Andalan</div>
+    <div class="price-grid" style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;" id="harga">
+        <div class="price-card">
+            <div style="font-size: 3rem;">🌱</div>
+            <h3>Website Biasa</h3>
+            <div class="price">Rp 20k</div>
+            <ul style="list-style: none; margin: 1rem 0;">
+                <li>✓ Landing page</li>
+                <li>✓ Responsif</li>
+                <li>✓ 1 halaman</li>
+            </ul>
+            <a href="#kontak" class="btn-cultivation" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Pesan</a>
+        </div>
+
+        <div class="price-card">
+            <div style="font-size: 3rem;">💼</div>
+            <h3>Website Bisnis</h3>
+            <div class="price">Rp 30k</div>
+            <ul style="list-style: none; margin: 1rem 0;">
+                <li>✓ 5-10 halaman</li>
+                <li>✓ SEO friendly</li>
+                <li>✓ Revisi 2x</li>
+            </ul>
+            <a href="#kontak" class="btn-cultivation" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Pesan</a>
+        </div>
+
+        <div class="price-card">
+            <div style="font-size: 3rem;">🐉</div>
+            <h3>Custom Apapun!</h3>
+            <div class="price">Mulai Rp 50k</div>
+            <ul style="list-style: none; margin: 1rem 0;">
+                <li>✓ Website bucin</li>
+                <li>✓ Matematika / Game</li>
+                <li>✓ E-commerce / Sistem</li>
+            </ul>
+            <a href="#kontak" class="btn-cultivation" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Pesan</a>
+        </div>
+    </div>
+
+    <!-- Kontak Penjual -->
+    <div id="kontak" class="contact-section">
+        <h2>📞 Hubungi Penjual — Respon Secepat Pedang Terbang</h2>
+        <div class="contact-number">
+            📱 <a href="https://wa.me/6285750909034" target="_blank">+6285750909034</a>
+        </div>
+        <p>Email:  | 24/7 Online (kecuali lagi tidur)</p>
+        <p style="margin-top: 1rem;">⭐ Garansi 3-7 hari selesai • Bisa request website APAPUN</p>
+    </div>
+
+    <footer>
+        <p>© 2026 Webzliss • Inspired by zliss — Bikin website apapun, dari Formasi sampai level Dewa 🌟</p>
+    </footer>
+</div>
+
+<script>
+    // ========== SPIRITUAL ENERGY PARTICLES (klik mouse) ==========
+    function createSpiritualParticle(x, y) {
+        const particle = document.createElement('div');
+        particle.classList.add('spiritual-particle');
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 4000);
+    }
+
+    // ========== ENERGY BLAST (klik tahan / double click) ==========
+    function createEnergyBlast(x, y) {
+        const blast = document.createElement('div');
+        blast.classList.add('energy-blast');
+        blast.style.left = (x - 50) + 'px';
+        blast.style.top = (y - 50) + 'px';
+        document.body.appendChild(blast);
+        setTimeout(() => blast.remove(), 800);
+    }
+
+    // Event listener untuk efek donghua
+    document.addEventListener('click', (e) => {
+        // Spiritual particles setiap klik
+        for(let i = 0; i < 8; i++) {
+            setTimeout(() => {
+                createSpiritualParticle(e.clientX + (Math.random() - 0.5) * 30, e.clientY + (Math.random() - 0.5) * 30);
+            }, i * 50);
+        }
+    });
+
+    // Double click = energy blast besar
+    document.addEventListener('dblclick', (e) => {
+        createEnergyBlast(e.clientX, e.clientY);
+        // Tambah banyak partikel
+        for(let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                createSpiritualParticle(e.clientX + (Math.random() - 0.5) * 100, e.clientY + (Math.random() - 0.5) * 100);
+            }, i * 30);
+        }
+    });
+
+    // Tambah floating spiritual particles otomatis
+    setInterval(() => {
+        if(Math.random() > 0.7) {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSpiritualParticle(x, y);
+        }
+    }, 2000);
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
